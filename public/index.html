@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf3fb">
+    <title>Weatherly — your day, in view</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Weatherly home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>weatherly</span>
+        </a>
+        <p class="top-note">A little more sunshine in your day</p>
+        <button class="sign-out" id="sign-out" type="button" hidden>Sign out</button>
+      </header>
+
+      <section class="login-panel panel" id="login-panel">
+        <div class="login-art" aria-hidden="true">
+          <span class="sun"></span>
+          <span class="cloud cloud-one"></span>
+          <span class="cloud cloud-two"></span>
+          <span class="art-caption">Look up.<br>Plan well.</span>
+        </div>
+        <div class="login-content">
+          <p class="eyebrow">YOUR PERSONAL FORECAST</p>
+          <h1>Welcome to your<br>weather window.</h1>
+          <p class="muted">Sign in to see what's happening outside.</p>
+          <form id="login-form">
+            <label for="identifier">Email or username</label>
+            <input id="identifier" name="identifier" autocomplete="username" placeholder="you@example.com" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+            <button class="button button-primary full-width" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="form-message" id="login-message" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="weather-view" id="weather-view" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+            <h1>Make today yours.</h1>
+          </div>
+          <form class="search" id="search-form">
+            <label class="sr-only" for="city">Search for a city</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="city" name="city" placeholder="Search any city" value="London" required>
+            <button type="submit" aria-label="Search city">Go</button>
+          </form>
+        </div>
+
+        <p class="form-message weather-message" id="weather-message" role="status"></p>
+        <article class="current-card panel" id="current-card" aria-live="polite">
+          <div class="current-info">
+            <p class="eyebrow" id="today-label">CURRENT WEATHER</p>
+            <h2 id="location-name">London</h2>
+            <p class="location-country" id="location-country"></p>
+            <p class="condition" id="condition"></p>
+          </div>
+          <div class="temperature-wrap">
+            <span class="weather-symbol" id="weather-symbol" aria-hidden="true">☀</span>
+            <p class="temperature"><span id="temperature">--</span><sup>°</sup></p>
+          </div>
+          <div class="weather-stats">
+            <div><span>Feels like</span><strong id="feels-like">--°</strong></div>
+            <div><span>Humidity</span><strong id="humidity">--%</strong></div>
+            <div><span>Wind</span><strong id="wind">-- km/h</strong></div>
+          </div>
+        </article>
+
+        <section class="forecast-section" aria-labelledby="forecast-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMING UP</p>
+              <h2 id="forecast-title">Five-day forecast</h2>
+            </div>
+            <span class="forecast-note">A little look ahead</span>
+          </div>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+        <footer class="footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></footer>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "weather-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small weather website with a Node.js backend",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
